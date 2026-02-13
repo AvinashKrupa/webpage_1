@@ -25,7 +25,7 @@ metadata:
   name: webpage1-service
   namespace: dev
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: webpage1
   ports:

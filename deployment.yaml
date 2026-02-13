@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webpage1
+  namespace: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: webpage1
+  template:
+    metadata:
+      labels:
+        app: webpage1
+    spec:
+      containers:
+      - name: webpage1
+        image: DOCKER_IMAGE
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webpage1-service
+  namespace: dev
+spec:
+  type: LoadBalancer
+  selector:
+    app: webpage1
+  ports:
+  - port: 80
+    targetPort: 80
